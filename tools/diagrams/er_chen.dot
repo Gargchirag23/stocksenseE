@@ -1,0 +1,86 @@
+// StockSense - ER diagram in Chen notation
+// Render: dot -Kneato -Tpng -Gdpi=150 er_chen.dot -o ../../docs/diagrams/01_er_diagram_chen.png
+// Notation: rectangle = entity, double rectangle = weak entity, diamond = relationship,
+// double diamond = identifying relationship, ellipse = attribute, underlined = key,
+// dashed underline = partial key, dashed ellipse = derived attribute,
+// double line = total participation, single line = partial participation.
+graph ER {
+  graph [layout=neato, start=11, overlap=false, sep="+14", splines=true, outputorder=edgesfirst,
+         fontname="Helvetica", label="StockSense – ER Diagram (Chen notation)", labelloc=t, fontsize=26, pad=0.4, bgcolor="white"];
+  node  [fontname="Helvetica", fontsize=13];
+  edge  [fontname="Helvetica-Bold", fontsize=14, color="#333333", len=1.3];
+
+  // ---------- entities
+  node [shape=box, style="filled", fillcolor="#DCE8F7", color="#1F4E79", penwidth=2, fontsize=15, fontname="Helvetica-Bold", width=1.9, height=0.6];
+  CATEGORY; PRODUCT; SUPPLIER; WAREHOUSE; CUSTOMER; PURCHASE_ORDER; SALES_ORDER; STOCK_MOVEMENT;
+  STOCK [label="STOCK\n(associative)"];
+  PO_ITEM [peripheries=2]; SO_ITEM [peripheries=2];
+
+  // ---------- relationships
+  node [shape=diamond, style="filled", fillcolor="#FCE4CC", color="#B85A17", penwidth=2, fontsize=12, fontname="Helvetica-Bold", width=1.6, height=0.9];
+  r_has [label="HAS"]; r_supplies [label="SUPPLIED_BY"]; r_holds_p [label="STOCKED_AS"]; r_holds_w [label="HOLDS"];
+  r_logs [label="LOGGED_IN"]; r_po_sup [label="RECEIVES"]; r_po_wh [label="DELIVERED_TO"];
+  r_po_items [label="PO_CONTAINS", peripheries=2]; r_po_prod [label="ORDERED"];
+  r_places [label="PLACES"]; r_ships [label="SHIPS"];
+  r_so_items [label="SO_CONTAINS", peripheries=2]; r_so_prod [label="SOLD"];
+
+  // ---------- attributes
+  node [shape=ellipse, style="filled", fillcolor="#FFFFFF", color="#555555", penwidth=1, fontsize=11, fontname="Helvetica", width=0.5, height=0.35];
+  a_cat_id [label=<<U>category_id</U>>]; a_cat_name [label="name"]; a_cat_desc [label="description"];
+  a_p_id [label=<<U>product_id</U>>]; a_p_sku [label="sku"]; a_p_name [label="name"]; a_p_unit [label="unit"];
+  a_p_cost [label="cost_price"]; a_p_price [label="selling_price"]; a_p_reorder [label="reorder_level"]; a_p_active [label="is_active"];
+  a_s_id [label=<<U>supplier_id</U>>]; a_s_name [label="name"]; a_s_gstin [label="gstin"]; a_s_city [label="city"]; a_s_state [label="state"]; a_s_phone [label="phone"]; a_s_email [label="email"];
+  a_ps_price [label="supply_price"]; a_ps_lead [label="lead_time_days"];
+  a_w_id [label=<<U>warehouse_id</U>>]; a_w_name [label="name"]; a_w_city [label="city"]; a_w_cap [label="capacity"];
+  a_st_qty [label="quantity"]; a_st_upd [label="last_updated"];
+  a_sm_id [label=<<U>movement_id</U>>]; a_sm_type [label="movement_type"]; a_sm_qty [label="quantity"]; a_sm_ref [label="ref_type"]; a_sm_refid [label="ref_id"]; a_sm_at [label="moved_at"];
+  a_c_id [label=<<U>customer_id</U>>]; a_c_shop [label="shop_name"]; a_c_owner [label="owner_name"]; a_c_gstin [label="gstin"]; a_c_city [label="city"]; a_c_state [label="state"]; a_c_phone [label="phone"]; a_c_credit [label="credit_limit"];
+  a_po_id [label=<<U>po_id</U>>]; a_po_od [label="order_date"]; a_po_ed [label="expected_date"]; a_po_rd [label="received_date"]; a_po_st [label="status"];
+  a_poi_qty [label="quantity"]; a_poi_cost [label="unit_cost"];
+  a_so_id [label=<<U>so_id</U>>]; a_so_date [label="order_date"]; a_so_st [label="status"]; a_so_total [label="order_total\n(derived)", style="filled,dashed"];
+  a_soi_qty [label="quantity"]; a_soi_price [label="unit_price"];
+
+  // ---------- entity -- attribute
+  edge [color="#888888", penwidth=1, len=0.9, label=""];
+  CATEGORY -- {a_cat_id a_cat_name a_cat_desc};
+  PRODUCT -- {a_p_id a_p_sku a_p_name a_p_unit a_p_cost a_p_price a_p_reorder a_p_active};
+  SUPPLIER -- {a_s_id a_s_name a_s_gstin a_s_city a_s_state a_s_phone a_s_email};
+  r_supplies -- {a_ps_price a_ps_lead};
+  WAREHOUSE -- {a_w_id a_w_name a_w_city a_w_cap};
+  STOCK -- {a_st_qty a_st_upd};
+  STOCK_MOVEMENT -- {a_sm_id a_sm_type a_sm_qty a_sm_ref a_sm_refid a_sm_at};
+  CUSTOMER -- {a_c_id a_c_shop a_c_owner a_c_gstin a_c_city a_c_state a_c_phone a_c_credit};
+  PURCHASE_ORDER -- {a_po_id a_po_od a_po_ed a_po_rd a_po_st};
+  PO_ITEM -- {a_poi_qty a_poi_cost};
+  SALES_ORDER -- {a_so_id a_so_date a_so_st a_so_total};
+  SO_ITEM -- {a_soi_qty a_soi_price};
+
+  // ---------- entity -- relationship  (label = cardinality; double line = total participation)
+  edge [color="#222222", penwidth=1.6, len=1.6];
+  CATEGORY -- r_has [label="1"];
+  r_has -- PRODUCT [label="N", color="#222222:invis:#222222"];
+  PRODUCT -- r_supplies [label="M"];
+  r_supplies -- SUPPLIER [label="N"];
+  PRODUCT -- r_holds_p [label="1"];
+  r_holds_p -- STOCK [label="N", color="#222222:invis:#222222"];
+  WAREHOUSE -- r_holds_w [label="1"];
+  r_holds_w -- STOCK [label="N", color="#222222:invis:#222222"];
+  STOCK -- r_logs [label="1"];
+  r_logs -- STOCK_MOVEMENT [label="N", color="#222222:invis:#222222"];
+  SUPPLIER -- r_po_sup [label="1"];
+  r_po_sup -- PURCHASE_ORDER [label="N", color="#222222:invis:#222222"];
+  WAREHOUSE -- r_po_wh [label="1"];
+  r_po_wh -- PURCHASE_ORDER [label="N", color="#222222:invis:#222222"];
+  PURCHASE_ORDER -- r_po_items [label="1", color="#222222:invis:#222222"];
+  r_po_items -- PO_ITEM [label="N", color="#222222:invis:#222222"];
+  PO_ITEM -- r_po_prod [label="N", color="#222222:invis:#222222"];
+  r_po_prod -- PRODUCT [label="1"];
+  CUSTOMER -- r_places [label="1"];
+  r_places -- SALES_ORDER [label="N", color="#222222:invis:#222222"];
+  WAREHOUSE -- r_ships [label="1"];
+  r_ships -- SALES_ORDER [label="N", color="#222222:invis:#222222"];
+  SALES_ORDER -- r_so_items [label="1", color="#222222:invis:#222222"];
+  r_so_items -- SO_ITEM [label="N", color="#222222:invis:#222222"];
+  SO_ITEM -- r_so_prod [label="N", color="#222222:invis:#222222"];
+  r_so_prod -- PRODUCT [label="1"];
+}

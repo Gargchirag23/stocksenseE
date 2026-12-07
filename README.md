@@ -137,6 +137,7 @@ Open **<http://127.0.0.1:5000>** in your browser. (Press `Ctrl+C` to stop.) Next
 
 | File | Contents |
 |---|---|
+| [docs/diagrams/](docs/diagrams/) | Diagram images + StockSense_Diagrams.pdf: ER (Chen and crow's-foot), relational schema, functional dependencies, UNF → 1NF → 2NF → 3NF/BCNF. Rebuild with the scripts in tools/diagrams/ |
 | [docs/er-diagram.md](docs/er-diagram.md) | ER diagram (Mermaid), cardinality & participation, ER → table mapping |
 | [docs/normalization.md](docs/normalization.md) | UNF → 1NF → 2NF → 3NF → BCNF with anomalies and FDs |
 | [docs/insights.md](docs/insights.md) | 10 business insights with real numbers |
