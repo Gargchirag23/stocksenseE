@@ -1,5 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="StockSense: inventory and supply chain analytics. A DBMS project with ER model, BCNF schema, triggers, transactions, 20 SQL queries and a live SQL console running on SQLite in the browser.">
 <title>StockSense Live</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap">
 <style>
 /* VOICE work: an inventory tool shown to faculty in a viva
@@ -75,6 +80,8 @@ pre{background:#141414;color:#e9e9e2;padding:14px;font:13px/1.5 Consolas,"Courie
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}nav a{padding:8px;font-size:14px}}
 </style>
 
+</head>
+<body>
 <header class="band">
   <div class="brand">
     <h1>Stock<span>Sense</span></h1>
@@ -441,3 +448,6 @@ addEventListener('hashchange', route);
 boot(true).catch(e => { $('#loading').textContent = 'Could not start the database: ' + e.message; });
 }
 </script>
+
+</body>
+</html>

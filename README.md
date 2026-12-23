@@ -10,6 +10,11 @@ StockSense is a database for a small **wholesale business in Bengaluru that sell
 | Backend | Python 3 + Flask + mysql-connector-python (**raw SQL, no ORM**) |
 | Frontend | HTML + Jinja2 templates + Bootstrap 5 + Chart.js (bundled in `static/vendor`, so it works offline) |
 
+
+**Live demo:** [VERCEL LINK] · **Source:** [GITHUB LINK] · **Portfolio summary:** [PORTFOLIO.md](PORTFOLIO.md)
+
+![StockSense dashboard](docs/screenshots/01_dashboard.png)
+
 ---
 
 ## Online version (no installation)
