@@ -4,8 +4,8 @@
 **Role:** Team of 4 – database design, SQL, backend and frontend
 **Stack:** MySQL 8 · Python 3 · Flask · HTML / Jinja · Bootstrap 5 · Chart.js · SQLite (sql.js) for the online demo
 
-**Live demo:** [VERCEL LINK]
-**Source code:** [GITHUB LINK]
+**Live demo:** [stocksense-three-chi.vercel.app](https://stocksense-three-chi.vercel.app)
+**Source code:** [github.com/Gargchirag23/stocksenseE](https://github.com/Gargchirag23/stocksenseE)
 
 ---
 

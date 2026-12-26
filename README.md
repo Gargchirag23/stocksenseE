@@ -11,7 +11,7 @@ StockSense is a database for a small **wholesale business in Bengaluru that sell
 | Frontend | HTML + Jinja2 templates + Bootstrap 5 + Chart.js (bundled in `static/vendor`, so it works offline) |
 
 
-**Live demo:** [VERCEL LINK] · **Source:** [GITHUB LINK] · **Portfolio summary:** [PORTFOLIO.md](PORTFOLIO.md)
+**Live demo:** [stocksense-three-chi.vercel.app](https://stocksense-three-chi.vercel.app) · **Source:** [github.com/Gargchirag23/stocksenseE](https://github.com/Gargchirag23/stocksenseE) · **Portfolio summary:** [PORTFOLIO.md](PORTFOLIO.md)
 
 ![StockSense dashboard](docs/screenshots/01_dashboard.png)
 
